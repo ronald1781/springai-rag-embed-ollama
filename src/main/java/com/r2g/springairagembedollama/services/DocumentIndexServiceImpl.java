@@ -4,7 +4,6 @@ import org.springframework.ai.document.Document;
 import org.springframework.ai.reader.pdf.PagePdfDocumentReader;
 import org.springframework.ai.transformer.splitter.TokenTextSplitter;
 import org.springframework.ai.vectorstore.VectorStore;
-import org.springframework.core.io.ClassPathResource;
 import org.springframework.core.io.InputStreamResource;
 import org.springframework.core.io.Resource;
 import org.springframework.stereotype.Service;
@@ -31,7 +30,10 @@ public class DocumentIndexServiceImpl implements DocumentIndexService {
                 .withKeepSeparator(true)
                 .build();
         List<Document> chunks = splitter.apply(documents);
-        chunks.forEach(doc ->doc.getMetadata().put("source",resource.getFilename()));
+        String filename = file.getOriginalFilename() != null && !file.getOriginalFilename().isEmpty()
+                ? file.getOriginalFilename()
+                : "uplauded-file.pdf";
+        chunks.forEach(doc ->doc.getMetadata().put("source",filename));
     vectorStore.add(chunks);
 
     }

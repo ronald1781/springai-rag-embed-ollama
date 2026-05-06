@@ -14,9 +14,9 @@ public class ragServiceImpl implements ragService {
 
     private final VectorStore vectorStore;
     private final ChatClient chatClient;
-    public ragServiceImpl(VectorStore vectorStore, ChatClient chatClient) {
+    public ragServiceImpl(VectorStore vectorStore, ChatClient.Builder chatClientBuilder) {
         this.vectorStore = vectorStore;
-        this.chatClient = chatClient;
+        this.chatClient = chatClientBuilder.build();
     }
 
     @Override
